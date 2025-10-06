@@ -1,0 +1,21 @@
+# Next.js Frontend Dockerfile
+FROM node:24-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Development mode with hot reload
+CMD ["npm", "run", "dev"]
+
